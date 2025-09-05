@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Journey Timeline</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Email Journey Timeline</h1>
+            <div class="controls">
+                <button id="save-timeline" class="btn btn-primary">Save Timeline</button>
+                <button id="export-timeline" class="btn btn-secondary">Export as JSON</button>
+                <button id="import-timeline" class="btn btn-secondary">Import JSON</button>
+                <input type="file" id="import-file" accept=".json" style="display: none;">
+            </div>
+        </header>
+        
+        <div class="timeline-container">
+            <ul id="timeline">
+                <!-- Email steps will be dynamically added here -->
+            </ul>
+            <div class="add-button" id="add-step" title="Add new email step">
+                <svg width="40" height="40" viewBox="0 0 40 40">
+                    <line x1="20" y1="10" x2="20" y2="30" stroke="currentColor" stroke-width="2"/>
+                    <line x1="10" y1="20" x2="30" y2="20" stroke="currentColor" stroke-width="2"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comparison Modal -->
+    <div id="comparison-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Email Comparison</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="comparison-container">
+                    <div class="comparison-view" id="side-by-side-view">
+                        <div class="comparison-panel old-panel">
+                            <h3>Old Version</h3>
+                            <div class="modal-image-container">
+                                <img id="modal-old-image" src="" alt="Old version">
+                                <div class="no-image-message">No old version uploaded</div>
+                            </div>
+                        </div>
+                        <div class="comparison-divider"></div>
+                        <div class="comparison-panel new-panel">
+                            <h3>New Version</h3>
+                            <div class="modal-image-container">
+                                <img id="modal-new-image" src="" alt="New version">
+                                <div class="no-image-message">No new version uploaded</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-view" id="slider-view" style="display: none;">
+                        <div class="slider-container">
+                            <div class="slider-image-wrapper">
+                                <img class="slider-image slider-old" src="" alt="Old version">
+                                <div class="slider-image-overlay">
+                                    <img class="slider-image slider-new" src="" alt="New version">
+                                </div>
+                                <div class="slider-handle">
+                                    <div class="slider-handle-line"></div>
+                                    <div class="slider-handle-button">
+                                        <svg width="20" height="20" viewBox="0 0 20 20">
+                                            <path d="M7 2 L2 10 L7 18 M13 2 L18 10 L13 18" stroke="white" stroke-width="2" fill="none"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="comparison-controls">
+                    <button class="view-toggle-btn active" data-view="side-by-side">Side by Side</button>
+                    <button class="view-toggle-btn" data-view="slider">Slider Comparison</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
